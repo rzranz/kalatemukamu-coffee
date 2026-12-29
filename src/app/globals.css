@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+
+  --color-plaster: #F7F3EC;
+  --color-stone: #EFE9DE;
+  --color-paper: #FFFFFF;
+  --color-espresso: #1C1613;
+  --color-muted: #574B43;
+  --color-forest: #1A261E;
+  --color-forest-elevated: #233328;
+  --color-terracotta: #8A3F1A;
+  --color-terracotta-hover: #6E3012;
+  --color-amber-warm: #E08E5A;
+  --color-hairline: #D8CFC0;
+}
+
+@layer base {
+  html {
+    background-color: #F7F3EC;
+    color: #1C1613;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F7F3EC;
+    color: #1C1613;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select,
+  summary,
+  label[for],
+  [role="button"],
+  [role="tab"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  :where(button, a, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid #8A3F1A;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
