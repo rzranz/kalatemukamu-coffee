@@ -103,6 +103,23 @@ export function TableOrderClient({ initialTableId }: TableOrderClientProps) {
           const found = menuData.items.find((m) => m.id === highlightId && m.available);
           if (found) setActiveModalItem(found);
         }
+        try {
+          const trayRaw = sessionStorage.getItem("kalatemu-menu-tray");
+          if (trayRaw) {
+            const prefilled = JSON.parse(trayRaw) as OrderItem[];
+            if (Array.isArray(prefilled) && prefilled.length > 0) {
+              setCart(
+                prefilled.map((item) => ({
+                  ...item,
+                  key: buildCartKey(item.menuId, item.modifiers),
+                }))
+              );
+            }
+            sessionStorage.removeItem("kalatemu-menu-tray");
+          }
+        } catch {
+          /* ignore sessionStorage errors */
+        }
       } catch {
         setFeedback({ type: "error", text: "Gagal memuat data menu atau meja." });
       } finally {

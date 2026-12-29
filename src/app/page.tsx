@@ -13,9 +13,9 @@ export default function HomePage() {
       <LandingNavbar />
       <main>
         <HeroSection />
+        <MenuShowcaseSection />
         <AboutSection />
         <AmbienceSection />
-        <MenuShowcaseSection />
         <VillaEventsSection />
         <LocationSection />
       </main>

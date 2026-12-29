@@ -16,60 +16,51 @@ export function LocationSection() {
   return (
     <section
       id="lokasi"
-      className="border-t border-[#D8CFC0] bg-white py-20 sm:py-28"
+      className="border-t border-[#E2D9CC] bg-white py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#8A3F1A]">
-              05 / Lokasi &amp; Kunjungan
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#9A4B26]">
+              Kunjungi Kami
             </p>
-            <h2 className="mt-3 font-display text-4xl leading-[1.04] font-semibold tracking-tight text-[#1C1613] sm:text-5xl">
-              Mampir ke Pasirbiru, Cibiru, Bandung.
+            <h2 className="mt-2 font-display text-3xl leading-[1.12] font-medium tracking-tight text-[#231C18] sm:text-4xl">
+              Pasirbiru, Cibiru, Bandung.
             </h2>
 
             <div
-              className={`mt-5 inline-flex items-center gap-2 rounded-sm px-3 py-1.5 text-xs font-semibold ${
+              className={`mt-4 inline-flex items-center gap-2 rounded-sm px-3 py-1.5 text-xs font-semibold ${
                 openNow
-                  ? "bg-[#E5ECE6] text-[#2F4534]"
-                  : "bg-[#EFE9DE] text-[#574B43]"
+                  ? "bg-[#E7EFE9] text-[#2F4534]"
+                  : "bg-[#F0EAE0] text-[#5C524B]"
               }`}
             >
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-current"
-              />
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-current" />
               {openNow
                 ? "Buka sekarang (08.00 - 00.00 WIB)"
                 : "Tutup sementara, buka kembali 08.00 WIB"}
             </div>
 
-            <div className="mt-6 space-y-4 border-y border-[#D8CFC0] py-6">
+            <div className="mt-6 space-y-4 border-y border-[#E2D9CC] py-6">
               <div className="flex items-start gap-3">
-                <MapPin
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#8A3F1A]"
-                  aria-hidden="true"
-                />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#9A4B26]" aria-hidden="true" />
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#574B43]">
-                    Alamat Kedai &amp; Villa
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#5C524B]">
+                    Alamat
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-[#1C1613]">
+                  <p className="mt-1 text-sm leading-relaxed text-[#231C18]">
                     {store.address}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#8A3F1A]"
-                  aria-hidden="true"
-                />
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#9A4B26]" aria-hidden="true" />
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#574B43]">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#5C524B]">
                     Jam Operasional
                   </p>
-                  <p className="mt-1 text-sm text-[#1C1613]">{store.hours}</p>
+                  <p className="mt-1 text-sm text-[#231C18]">{store.hours}</p>
                 </div>
               </div>
             </div>
@@ -79,31 +70,41 @@ export function LocationSection() {
                 href={store.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#1C1613] px-6 py-3 text-sm font-semibold text-[#F4EFE6] transition-colors hover:bg-[#8A3F1A]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-[#231C18] px-6 py-3 text-sm font-semibold text-[#FAF7F2] transition-colors hover:bg-[#9A4B26]"
               >
                 <Navigation className="h-4 w-4" aria-hidden="true" />
                 Buka Google Maps
               </a>
               <a
-                href={store.instagramUrl}
+                href={store.grabFoodUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center rounded-md border border-[#B8AC99] px-5 py-3 text-sm font-semibold text-[#1C1613] transition-colors hover:bg-[#F7F3EC]"
+                className="inline-flex min-h-[44px] items-center rounded-sm border border-[#C4B8A8] px-5 py-3 text-sm font-semibold text-[#231C18] transition-colors hover:bg-[#FAF7F2]"
               >
-                Instagram {store.instagramHandle}
+                GrabFood
               </a>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-lg border border-[#D8CFC0] bg-[#F7F3EC]">
+            <div className="relative overflow-hidden rounded-sm border border-[#E2D9CC] bg-[#F0EAE0]">
               <iframe
                 title="Peta Lokasi Kalatemu Coffee & Villa Pasirbiru Cibiru Bandung"
                 src={store.mapsEmbedUrl}
-                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-[360px] w-full border-0 sm:h-[440px]"
+                className="relative z-10 h-[360px] w-full border-0 sm:h-[420px]"
               />
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2D9CC] bg-[#FAF7F2] px-5 py-3.5 text-xs text-[#5C524B]">
+                <span>Jl. Manisi Kp. Jati No.1, Pasirbiru, Cibiru, Bandung 40615</span>
+                <a
+                  href={store.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#9A4B26] underline underline-offset-4"
+                >
+                  Petunjuk Arah
+                </a>
+              </div>
             </div>
           </div>
         </div>

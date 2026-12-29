@@ -14,16 +14,16 @@ const NAV_ITEMS = [
 
 export function SubpageHeader({ active }: SubpageHeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D8CFC0] bg-[#F7F3EC]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#E2D9CC] bg-[#FAF7F2]/95 backdrop-blur-md">
       <nav
         aria-label="Navigasi Halaman"
         className="mx-auto flex min-h-[68px] max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6"
       >
         <Link
           href="/"
-          className="inline-flex min-h-[44px] items-baseline font-display text-3xl font-bold tracking-tight text-[#1C1613]"
+          className="inline-flex min-h-[44px] items-baseline font-display text-2xl font-semibold tracking-tight text-[#231C18] transition-colors hover:text-[#9A4B26] sm:text-3xl"
         >
-          kalatemu<span className="text-[#8A3F1A]">.</span>
+          kalatemukamu<span className="text-[#9A4B26]">.</span>
         </Link>
 
         <div className="flex flex-wrap items-center gap-1 sm:gap-2">
@@ -34,10 +34,10 @@ export function SubpageHeader({ active }: SubpageHeaderProps) {
                 key={item.key}
                 href={item.href}
                 aria-current={isCurrent ? "page" : undefined}
-                className={`inline-flex min-h-[40px] items-center rounded-md px-3 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`inline-flex min-h-[40px] items-center rounded-sm px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   isCurrent
-                    ? "bg-[#1A261E] text-[#F4EFE6]"
-                    : "text-[#574B43] hover:bg-[#EFE9DE] hover:text-[#1C1613]"
+                    ? "bg-[#231C18] text-[#FAF7F2]"
+                    : "text-[#5C524B] hover:bg-[#F0EAE0] hover:text-[#231C18]"
                 }`}
               >
                 {item.label}

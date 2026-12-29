@@ -25,3 +25,6 @@ next-env.d.ts
 # OS
 .DS_Store
 Thumbs.db
+
+# Runtime local JSON database (auto-seeded on start)
+/data/store.json
